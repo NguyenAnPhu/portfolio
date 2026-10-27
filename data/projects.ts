@@ -37,8 +37,9 @@ export const projects: Project[] = [
     shortDescription: "PHP, TWIG, HTML, SCSS, JS, JQUERY, BOOTSTRAP",
     role: "Fullstack Developer",
     responsibilities: [
-      "Consulted on UI/UX flows, developed frontend components and integrated Backend APIs.",
-      "Implement the file download feature",
+      "Developed the complete frontend architecture and integrated RESTful backend APIs.",
+      "Engineered robust backend features including advanced job filtering, bookmarking/saving jobs, job application workflows, application status updates, saved-job user tracking, and candidate management per job listing.",
+      "Implemented file handling operations, including secure file uploads and data export functionalities (Excel/CSV formats)."
     ],
     previewUrl: "https://rtechnovietnam.vn/",
   },
