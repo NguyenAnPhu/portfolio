@@ -4,6 +4,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import PhoneIcon from "@mui/icons-material/Phone";
+import DownloadIcon from "@mui/icons-material/Download";
 import { IconButton, Tooltip } from "@mui/material";
 
 import { contactLinks } from "@/data/contact";
@@ -14,6 +15,7 @@ const iconMap: Record<string, React.ReactNode> = {
   email: <EmailIcon />,
   github: <GitHubIcon />,
   facebook: <FacebookIcon />,
+  resume: <DownloadIcon />,
 };
 
 export function FloatingContactBar() {
@@ -24,7 +26,8 @@ export function FloatingContactBar() {
           <IconButton
             component="a"
             href={link.href}
-            target={link.type === "github" || link.type === "facebook" ? "_blank" : undefined}
+            download={link.type === "resume" ? "NguyenAnPhu_FullstackDeveloper.pdf" : undefined}
+            target={link.type === "github" || link.type === "facebook" || link.type === "resume" ? "_blank" : undefined}
             rel="noopener noreferrer"
             aria-label={link.label}
             className="transition-all duration-200 hover:scale-110 hover:text-brand-600 text-foreground cursor-pointer"

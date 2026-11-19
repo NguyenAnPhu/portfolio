@@ -6,6 +6,8 @@ import { Container } from "../layout/Container";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import DownloadIcon from "@mui/icons-material/Download";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -90,6 +92,26 @@ export function IntroductionSection() {
               <p>
                 Beyond technical capabilities, I am proactive in organizing tasks, bridging business requirements across departments, and managing time to meet project deadlines. My goal is to continuously refine my expertise and evolve into a well-rounded Fullstack Developer.
               </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
+                download="NguyenAnPhu_FullstackDeveloper.pdf"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all duration-200 hover:bg-brand-500 hover:shadow-brand-500/40 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              >
+                <DownloadIcon fontSize="small" />
+                <span>Tải hồ sơ (CV)</span>
+              </a>
+              <a
+                href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/60 px-5 py-3.5 text-sm font-medium text-foreground backdrop-blur-sm transition-all duration-200 hover:bg-muted hover:border-border/80 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              >
+                <VisibilityIcon fontSize="small" />
+                <span>Xem hồ sơ</span>
+              </a>
             </div>
           </div>
 

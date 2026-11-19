@@ -25,4 +25,10 @@ export const contactLinks: ContactLink[] = [
     value: "https://www.facebook.com/NguyenAnPhu.2910",
     href: "https://www.facebook.com/NguyenAnPhu.2910",
   },
+  {
+    type: "resume",
+    label: "Tải hồ sơ (CV)",
+    value: "NguyenAnPhu_FullstackDeveloper.pdf",
+    href: "/assets/NguyenAnPhu_FullstackDeveloper.pdf",
+  },
 ];
