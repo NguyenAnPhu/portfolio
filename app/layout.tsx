@@ -1,13 +1,13 @@
 import "@/app/globals.css";
 import "@/assets/sass/index.scss";
 
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next";
 
-import { inter } from "@/lib/fonts";
+import ChatBot from "@/components/ChatBot";
+import { inter, jetbrainsMono } from "@/lib/fonts";
 
 import { siteConfig } from "../config/site";
-import ChatBot from "@/components/ChatBot";
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata: Metadata = {
   title: {
@@ -103,7 +103,10 @@ export default function RootLayout({
       style={{ colorScheme: "dark" }}
       suppressHydrationWarning
     >
-      <body className={`${inter.variable} bg-background font-sans antialiased`} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} bg-background font-sans antialiased`}
+        suppressHydrationWarning
+      >
         {children}
         <ChatBot />
         <SpeedInsights />

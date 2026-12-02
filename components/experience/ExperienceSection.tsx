@@ -2,9 +2,9 @@
 
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 
 import { experiences } from "@/data/experience";
 
@@ -41,7 +41,11 @@ export function ExperienceSection() {
   }, [isExpanded]);
 
   return (
-    <Section id="experience" title="Work Experience">
+    <Section
+      id="experience"
+      title="Work Experience"
+      subtitle="Teams, products and the parts of the work I owned."
+    >
       <Container>
         <div className="mx-auto max-w-4xl relative">
           <div className="relative">
@@ -75,7 +79,7 @@ export function ExperienceSection() {
                 onClick={() => setIsExpanded(true)}
                 aria-controls="experience-content"
                 aria-expanded={isExpanded}
-                className="hover:cursor-pointer transition-all relative z-10 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-background/90 px-6 py-2.5 text-sm font-semibold text-brand-600 dark:text-brand-400 shadow-xl shadow-brand-500/10 backdrop-blur-md hover:scale-105 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-950/80 active:scale-95"
+                className="relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-500/40 bg-card px-5 py-2.5 text-sm font-medium text-brand-500 transition-colors duration-200 hover:border-brand-500 hover:bg-muted"
               >
                 View more
                 <KeyboardArrowDownIcon fontSize="small" />
@@ -89,7 +93,7 @@ export function ExperienceSection() {
                   onClick={() => setIsExpanded(false)}
                   aria-controls="experience-content"
                   aria-expanded={isExpanded}
-                  className="hover:cursor-pointer transition-all inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-6 py-2.5 text-sm font-semibold text-foreground shadow-md hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 cursor-pointer active:scale-95"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-brand-400/60 hover:text-brand-500"
                 >
                   Show less
                   <KeyboardArrowUpIcon fontSize="small" />

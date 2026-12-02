@@ -1,7 +1,8 @@
 "use client";
 
+import { HTMLMotionProps,motion } from "framer-motion";
+
 import { cn } from "@/lib/utils";
-import { motion, HTMLMotionProps } from "framer-motion";
 
 interface SectionProps extends HTMLMotionProps<"section"> {
   children: React.ReactNode;
@@ -14,25 +15,30 @@ export function Section({ children, id, title, subtitle, className, ...props }: 
   return (
     <motion.section
       id={id}
-      className={cn("py-12 md:py-16", className)}
-      initial={{ opacity: 0, y: 30 }}
+      className={cn("relative py-16 md:py-24", className)}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      viewport={{ once: true, margin: "-80px" }}
       {...props}
     >
       {(title || subtitle) && (
-        <div className="mb-12 text-center">
-          {title && (
-            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              {title}
-            </h2>
-          )}
-          {subtitle && (
-            <p className="mt-4 text-lg text-muted-foreground">
-              {subtitle}
-            </p>
-          )}
+        <div className="mx-auto mb-12 w-full max-w-(--spacing-container) px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              {id && <p className="mono-label mb-2.5">/{id}</p>}
+              {title && (
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-[1.75rem]">
+                  {title}
+                </h2>
+              )}
+            </div>
+            {subtitle && (
+              <p className="max-w-md text-sm leading-6 text-muted-foreground md:text-right">
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
       )}
       {children}

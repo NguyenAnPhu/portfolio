@@ -6,7 +6,12 @@ import { ProjectCategory } from "./ProjectCategory";
 
 export function ProjectsSection() {
   return (
-    <Section id="projects" title="Projects" className="bg-transparent relative z-10">
+    <Section
+      id="projects"
+      title="Projects"
+      subtitle="Selected client work across web, Zalo Mini App and mobile."
+      className="relative z-10 bg-transparent"
+    >
       <Container>
         <div className="mx-auto max-w-6xl">
           <ProjectCategory

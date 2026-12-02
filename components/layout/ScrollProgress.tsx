@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -30,7 +30,7 @@ export function ScrollProgress() {
   return (
     <div
       ref={progressBarRef}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 z-[9999] origin-left scale-x-0 shadow-sm shadow-indigo-500/50 pointer-events-none"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[9999] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-signal"
     />
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
-import { certificates } from "@/data/certificates";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
+
+import { certificates } from "@/data/certificates";
 
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
@@ -42,7 +43,12 @@ export function CertificatesSection() {
   }, { scope: containerRef });
 
   return (
-    <Section id="certificates" title="Certificates" className="bg-transparent relative z-10">
+    <Section
+      id="certificates"
+      title="Certificates"
+      subtitle="Courses, exams and credentials I have completed."
+      className="relative z-10 bg-transparent"
+    >
       <Container>
         <div ref={containerRef} className="mx-auto max-w-5xl">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

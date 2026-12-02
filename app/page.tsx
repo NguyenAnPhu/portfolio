@@ -2,8 +2,8 @@ import { CertificatesSection } from "@/components/certificates/CertificatesSecti
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { EducationSection } from "@/components/introduction/EducationSection";
 import { IntroductionSection } from "@/components/introduction/IntroductionSection";
-import { FloatingContactBar } from "@/components/layout/FloatingContactBar";
 import { AnimatedBackground } from "@/components/layout/AnimatedBackground";
+import { FloatingContactBar } from "@/components/layout/FloatingContactBar";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 

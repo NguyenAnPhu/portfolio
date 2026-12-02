@@ -1,6 +1,5 @@
-import { Skill } from "@/types";
-
 import { LazyImage } from "@/components/common/LazyImage";
+import { Skill } from "@/types";
 
 interface SkillItemProps {
   skill: Skill;
@@ -8,16 +7,11 @@ interface SkillItemProps {
 
 export function SkillItem({ skill }: SkillItemProps) {
   return (
-    <div className="group flex flex-col items-center justify-center gap-3 rounded-2xl border bg-card p-4 shadow-sm transition-all duration-200 hover:scale-105 hover:shadow-md hover:border-brand-200 cursor-pointer">
-      <div className="relative h-12 w-12 grayscale transition-all duration-300 group-hover:grayscale-0">
-        <LazyImage
-          src={skill.icon}
-          alt={skill.name}
-          fill
-          className="object-contain"
-        />
-      </div>
-      <span className="text-center text-sm font-medium text-foreground group-hover:text-brand-700 transition-colors duration-200">
+    <div className="group flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:bg-muted/60 hover:shadow-sm">
+      <span className="relative h-4 w-4 shrink-0 overflow-hidden opacity-60 grayscale transition-all duration-200 group-hover:opacity-100 group-hover:grayscale-0">
+        <LazyImage src={skill.icon} alt="" fill className="object-contain" />
+      </span>
+      <span className="text-[0.8125rem] font-medium text-foreground/90 transition-colors duration-200 group-hover:text-foreground">
         {skill.name}
       </span>
     </div>

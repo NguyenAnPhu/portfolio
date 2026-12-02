@@ -6,7 +6,10 @@ export type Project = {
   title: string;
   image: string;
   shortDescription: string;
+  description: string;
   role: string;
+  features?: string[];
+  frontendHighlights?: string[];
   responsibilities: string[];
   previewUrl: string;
 };

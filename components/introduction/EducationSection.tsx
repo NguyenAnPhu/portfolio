@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import SchoolIcon from "@mui/icons-material/School";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
@@ -42,26 +42,26 @@ export function EducationSection() {
     <Section id="education" title="Education" className="bg-transparent relative z-10">
       <Container>
         <div ref={containerRef} className="mx-auto max-w-3xl">
-          <article 
+          <article
             ref={cardRef}
-            className="scroll-fade-up relative flex flex-col gap-6 rounded-2xl glass-card p-6 cursor-default sm:flex-row sm:p-8 transition-shadow hover:shadow-2xl hover:border-brand-500/30"
+            className="scroll-fade-up relative flex cursor-default flex-col gap-6 rounded-xl border border-border bg-card p-6 transition-colors duration-200 hover:border-brand-400/50 sm:flex-row sm:p-8"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
-              <SchoolIcon />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-brand-500">
+              <SchoolIcon sx={{ fontSize: 20 }} />
             </div>
             <div className="flex-1">
-              <div className="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="text-xl font-bold text-foreground">
+              <div className="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="text-lg font-semibold text-foreground">
                   Industrial University of Ho Chi Minh City
                 </h3>
-                <span className="mt-1 text-sm font-medium text-brand-600 dark:text-brand-400 sm:mt-0 bg-brand-50 dark:bg-brand-950/80 px-3 py-1 rounded-full whitespace-nowrap text-center">
+                <span className="font-mono text-xs whitespace-nowrap text-signal">
                   2019 – 2023
                 </span>
               </div>
-              <p className="mb-4 font-semibold text-muted-foreground uppercase text-sm tracking-wide">
-                FACULTY OF INFORMATION TECHNOLOGY
+              <p className="mb-4 font-mono text-[0.6875rem] tracking-[0.12em] text-muted-foreground uppercase">
+                Faculty of Information Technology
               </p>
-              <p className="text-muted-foreground">
+              <p className="text-sm leading-7 text-muted-foreground">
                 During my studies, I developed a foundational understanding of Website Development, Internet of Things (IoT), and Computer Networking. I gained practical experience through programming assignments and projects involving application development, device connectivity, and network system configuration.
               </p>
             </div>

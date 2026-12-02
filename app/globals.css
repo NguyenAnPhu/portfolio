@@ -20,6 +20,10 @@
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
 
+    /* Signal: secondary accent for dates and small metadata */
+    --color-signal: var(--signal);
+    --color-signal-soft: var(--signal-soft);
+
     /* Brand */
     --color-brand-50: var(--brand-50);
     --color-brand-100: var(--brand-100);
@@ -33,7 +37,6 @@
     --color-brand-900: var(--brand-900);
     --color-brand-950: var(--brand-950);
 
-    
     /* Grey */
     --color-grey-50: var(--grey-50);
     --color-grey-100: var(--grey-100);
@@ -44,6 +47,10 @@
     --color-grey-800: var(--grey-800);
     --color-grey-900: var(--grey-900);
     --color-grey-950: var(--grey-950);
+
+    /* Type */
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     /* Radius */
     --radius-sm: calc(var(--radius) - 4px);
@@ -142,45 +149,51 @@
 }
 
 :root {
-    /* Brand Colors (Deep Blue) */
-    --brand-50: #EFF6FF;
-    --brand-100: #DBEAFE;
-    --brand-200: #BFDBFE;
-    --brand-300: #93C5FD;
-    --brand-400: #60A5FA;
-    --brand-500: #3B82F6;
-    --brand-600: #2563EB;
-    --brand-700: #1D4ED8;
-    --brand-800: #1E40AF;
-    --brand-900: #1E3A8A;
-    --brand-950: #172554;
+    /* Brand Colors (Signal Blue) */
+    --brand-50: #EEF4FF;
+    --brand-100: #DCE9FF;
+    --brand-200: #BFD7FF;
+    --brand-300: #93BBFF;
+    --brand-400: #5B96FF;
+    --brand-500: #2F6FE4;
+    --brand-600: #2559C6;
+    --brand-700: #1E48A3;
+    --brand-800: #1B3C83;
+    --brand-900: #1A356E;
+    --brand-950: #111F42;
+
+    --signal: #A96A0B;
+    --signal-soft: #F4E3C6;
 
     /* Customized shadcn/ui colors */
-    --background: oklch(97.65% 0.001 17.18);
-    --foreground: oklch(0.141 0.005 285.823);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.141 0.005 285.823);
-    --primary: oklch(66.5% 0.1804 47.04);
-    --primary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.967 0.001 286.375);
-    --muted-foreground: oklch(0.552 0.016 285.938);
-    --border: oklch(0.92 0.004 286.32);
-    --input: oklch(0.92 0.004 286.32);
-    --radius: 0.625rem;
+    --background: #F6F7F9;
+    --foreground: #0E1319;
+    --card: #FFFFFF;
+    --card-foreground: #0E1319;
+    --primary: #0E1319;
+    --primary-foreground: #F6F7F9;
+    --muted: #EDF0F4;
+    --muted-foreground: #5A6676;
+    --border: #DCE2EA;
+    --input: #DCE2EA;
+    --radius: 0.5rem;
+
+    /* Blueprint grid line */
+    --grid-line: #E2E7EF;
 
     /* Illustrations colors */
     --light: var(--brand);
     --light-foreground: var(--brand-foreground);
 
     /* Shadows */
-    --shadow: #00000008;
-    --shadow-strong: #00000008;
+    --shadow: #0B12200F;
+    --shadow-strong: #0B122014;
 
     --grey-50: #FAFAFA;
     --grey-100: #F5F5F5;
     --grey-200: #E5E5E5;
     --grey-300: #D4D4D4;
-    --grey-500 : #737373;
+    --grey-500: #737373;
     --grey-700: #404040;
     --grey-800: #262626;
     --grey-900: #171717;
@@ -189,41 +202,47 @@
 
 .dark {
     /* Accent colors */
-    --brand: oklch(83.6% 0.1177 66.87);
-    --brand-foreground: oklch(75.77% 0.159 55.91);
+    --brand: #6AA9FF;
+    --brand-foreground: #0A1018;
 
-    /* Brand Colors (Deep Blue - Dark Mode Adjusted) */
-    --brand-50: #172554;
-    --brand-100: #1E3A8A;
-    --brand-200: #1E40AF;
-    --brand-300: #1D4ED8;
-    --brand-400: #2563EB;
-    --brand-500: #3B82F6;
-    --brand-600: #60A5FA;
-    --brand-700: #93C5FD;
-    --brand-800: #BFDBFE;
-    --brand-900: #DBEAFE;
-    --brand-950: #EFF6FF;
+    /* Brand Colors (Signal Blue - Dark Mode) */
+    --brand-50: #0C1725;
+    --brand-100: #102135;
+    --brand-200: #173252;
+    --brand-300: #1F4A7A;
+    --brand-400: #2F63E0;
+    --brand-500: #6AA9FF;
+    --brand-600: #2F63E0;
+    --brand-700: #2554C7;
+    --brand-800: #1E47A8;
+    --brand-900: #1A3B87;
+    --brand-950: #0D1F4D;
+
+    --signal: #E8B25A;
+    --signal-soft: #2A2216;
 
     /* Customized shadcn/ui colors */
-    --background: oklch(0.141 0.005 285.823);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.141 0.005 285.823);
-    --card-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.22 0.006 286.033);
-    --muted-foreground: oklch(0.705 0.015 286.067);
-    --border: oklch(0.20 0.006 286.033);
-    --input: oklch(0.20 0.006 286.033);
+    --background: #0A0C10;
+    --foreground: #E7ECF3;
+    --card: #101419;
+    --card-foreground: #E7ECF3;
+    --primary: #E7ECF3;
+    --primary-foreground: #0A0C10;
+    --muted: #161C24;
+    --muted-foreground: #8B97A8;
+    --border: #1F2933;
+    --input: #1F2933;
+
+    /* Blueprint grid line */
+    --grid-line: #171E27;
 
     /* Illustrations colors */
     --light: var(--foreground);
     --light-foreground: var(--foreground);
 
     /* Shadows */
-    --shadow: #00000020;
-    --shadow-strong: #00000088;
+    --shadow: #00000047;
+    --shadow-strong: #00000099;
 }
 
 @layer base {
@@ -234,16 +253,62 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    ::selection {
+        background-color: var(--brand-500);
+        color: var(--brand-foreground);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--brand-500);
+        outline-offset: 2px;
+    }
 }
 
 @layer components {
+    /* Flat technical surface used by cards and panels */
+    .surface {
+        @apply bg-card border border-border rounded-xl;
+    }
+
+    .surface-hover {
+        @apply transition-colors duration-200 hover:border-brand-400/60;
+    }
+
+    /* Kept for existing markup: a flat surface instead of blurred glass */
     .glass-card {
-        @apply bg-background/60 backdrop-blur-xl border border-white/10 dark:border-white/5 shadow-xl transition-all duration-300;
+        @apply bg-card border border-border rounded-xl transition-colors duration-200;
     }
+
     .glass-card:hover {
-        @apply shadow-brand-500/10 border-brand-500/20 -translate-y-1;
+        @apply border-brand-400/60;
     }
+
     .glass-panel {
-        @apply bg-background/40 backdrop-blur-2xl border border-white/10;
+        @apply bg-card border border-border rounded-xl;
+    }
+
+    .mono-label {
+        @apply font-mono text-[0.6875rem] font-medium tracking-[0.16em] uppercase text-muted-foreground;
+    }
+
+    .tag {
+        @apply inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground;
+    }
+
+    /* Fine drafting grid, faded out towards the edges */
+    .blueprint-grid {
+        background-image:
+            linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 10%, transparent 78%);
+    }
+
+    .blueprint-glow {
+        background:
+            radial-gradient(60rem 32rem at 12% -10%, var(--brand-500) 0%, transparent 60%),
+            radial-gradient(40rem 26rem at 92% 8%, var(--signal) 0%, transparent 62%);
+        opacity: 0.07;
     }
 }

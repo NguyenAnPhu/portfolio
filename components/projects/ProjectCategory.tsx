@@ -1,16 +1,16 @@
 "use client";
 
-import { useRef } from "react";
-import { Pagination, Autoplay, Grid } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
-import 'swiper/css/grid';
+import "swiper/css/grid";
+
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import { Autoplay, Grid, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 import { Project, ProjectCategory as CategoryType } from "@/types";
 
@@ -73,10 +73,14 @@ export function ProjectCategory({ title, category, projects }: ProjectCategoryPr
 
   return (
     <div ref={containerRef} className="mb-16 last:mb-0">
-      <h3 ref={titleRef} className="scroll-title mb-8 flex items-center text-2xl font-bold text-foreground">
-        <span className="mr-4 inline-block h-8 w-2 rounded-full bg-gradient-to-b from-brand-500 to-indigo-600 shadow-sm shadow-brand-500/50"></span>
-        {title}
-      </h3>
+      <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-3">
+        <span className="font-mono text-[0.6875rem] tracking-[0.16em] text-signal uppercase">
+          {categoryProjects.length} dự án
+        </span>
+        <h3 ref={titleRef} className="scroll-title text-lg font-semibold text-foreground">
+          {title}
+        </h3>
+      </div>
       <div ref={swiperWrapperRef} className="scroll-fade-up w-full min-w-0">
         <Swiper
           grid={{
@@ -107,7 +111,7 @@ export function ProjectCategory({ title, category, projects }: ProjectCategoryPr
           className="project-swiper w-full min-w-0 pb-12! pt-4!"
         >
           {categoryProjects.map((project) => (
-            <SwiperSlide key={project.id}>
+            <SwiperSlide key={project.id} className="h-auto!">
               <ProjectCard project={project} />
             </SwiperSlide>
           ))}
