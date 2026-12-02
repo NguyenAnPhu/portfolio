@@ -70,7 +70,7 @@ export default function ChatBot() {
   };
 
   return (
-    <div suppressHydrationWarning className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end max-w-[calc(100vw-2rem)]">
+    <div suppressHydrationWarning className="fixed right-4 bottom-[10%] sm:right-6 z-50 flex flex-col items-end max-w-[calc(100vw-2rem)]">
       {/* Chat Box Container */}
       <AnimatePresence>
         {isOpen && (
