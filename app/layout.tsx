@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Nguyễn An Phú",
-      url: "https://nguyenanphu.dev",
+      url: "https://github.com/NguyenAnPhu",
     },
   ],
   creator: "Nguyễn An Phú",

@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: "Nguyễn An Phú Portfolio",
-  url: "https://portfolio-mu-rosy-78.vercel.app",
+  name: "Nguyễn An Phú",
+  url: "https://github.com/NguyenAnPhu",
   ogImage: "/assets/imgs/thumbnail.png",
   description:
-    "A personal portfolio of Nguyễn An Phú, FullStack Developer specializing in ReactJS, TypeScript, PHP, Zalo Mini App and React Native.",
+    "A personal portfolio of Nguyễn An Phú, FullStack Developer specializing in ReactJS, TypeScript, PHP, Zalo Mini App and Mobile App.",
   links: {
     github: "https://github.com/NguyenAnPhu",
     facebook: "https://www.facebook.com/NguyenAnPhu.2910",
