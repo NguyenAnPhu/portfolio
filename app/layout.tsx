@@ -110,7 +110,12 @@ export default function RootLayout({
       >
         {children}
         <ChatBot />
-        <SpeedInsights />
+        {
+          process.env.VERCEL_SPEED_INSIGHTS_DISABLED ?
+          <></>
+          :
+          <SpeedInsights />
+        }
         <GoogleTagManager gtmId={siteConfig.googleTagManagerId} />
       </body>
     </html>
