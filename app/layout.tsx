@@ -1,6 +1,7 @@
 import "@/app/globals.css";
 import "@/assets/sass/index.scss";
 
+import { GoogleTagManager } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next";
 
@@ -110,6 +111,7 @@ export default function RootLayout({
         {children}
         <ChatBot />
         <SpeedInsights />
+        <GoogleTagManager gtmId={siteConfig.googleTagManagerId} />
       </body>
     </html>
   );

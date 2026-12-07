@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Nguyễn An Phú",
   url: "https://github.com/NguyenAnPhu",
+  googleTagManagerId: "GTM-5SWCL76D",
   ogImage: "/assets/imgs/thumbnail.png",
   description:
     "A personal portfolio of Nguyễn An Phú, FullStack Developer specializing in ReactJS, TypeScript, PHP, Zalo Mini App and Mobile App.",
