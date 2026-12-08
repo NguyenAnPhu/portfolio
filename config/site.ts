@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Nguyễn An Phú",
-  url: "https://github.com/NguyenAnPhu",
+  url: "https://ainpuh.netlify.app",
   googleTagManagerId: "GTM-5SWCL76D",
   ogImage: "/assets/imgs/thumbnail.png",
   description:

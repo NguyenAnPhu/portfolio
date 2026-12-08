@@ -148,10 +148,6 @@ export function IntroductionSection() {
                 />
               </div>
             </div>
-
-            <p className="mt-4 font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase">
-              avatar.png
-            </p>
           </div>
         </div>
       </Container>
