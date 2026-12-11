@@ -29,7 +29,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             href={project.previewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Mở ${project.title}`}
+            aria-label={`Open ${project.title}`}
             className="text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-brand-500"
           >
             <LaunchIcon sx={{ fontSize: 14 }} />
@@ -63,7 +63,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               onClick={() => setDialogOpen(true)}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:text-brand-500 cursor-pointer"
             >
-              Chi tiết
+              View Details
             </button>
             <span className="max-w-[60%] truncate text-right font-mono text-[0.6875rem] text-muted-foreground">
               {firstTech}

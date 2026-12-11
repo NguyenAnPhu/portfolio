@@ -16,7 +16,7 @@ type Message = {
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "model", text: "Chào bạn! Tôi là trợ lý AI của Nguyễn An Phú. Bạn muốn hỏi gì về Phú nhỉ?" }
+    { role: "model", text: "Hello! I'm Nguyễn An Phú's AI assistant. How can I help you learn about his experience, skills, or projects?" }
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -60,10 +60,10 @@ export default function ChatBot() {
       if (res.ok) {
         setMessages(prev => [...prev, { role: "model", text: data.reply }]);
       } else {
-        setMessages(prev => [...prev, { role: "model", text: data.error || "Có lỗi xảy ra, vui lòng thử lại." }]);
+        setMessages(prev => [...prev, { role: "model", text: data.error || "An error occurred. Please try again." }]);
       }
     } catch {
-      setMessages(prev => [...prev, { role: "model", text: "Không thể kết nối đến máy chủ." }]);
+      setMessages(prev => [...prev, { role: "model", text: "Unable to connect to the server. Please try again later." }]);
     } finally {
       setIsLoading(false);
     }
@@ -171,7 +171,7 @@ export default function ChatBot() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Hỏi về Phú..."
+                  placeholder="Ask about Phú..."
                   className="flex-1 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-brand-400 focus:outline-none"
                   disabled={isLoading}
                 />

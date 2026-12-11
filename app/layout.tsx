@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
   keywords: [
-    "FullStack Developer",
+    "Full-Stack Developer",
     "Frontend Developer",
-    "ReactJS",
+    "React",
     "TypeScript",
     "PHP",
     "Zalo Mini App",
     "React Native",
-    "NextJS",
+    "Next.js",
   ],
   authors: [
     {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   creator: "Nguyễn An Phú",
   openGraph: {
     type: "website",
-    locale: "vi_VN",
+    locale: "en_US",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,

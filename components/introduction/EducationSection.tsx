@@ -62,7 +62,7 @@ export function EducationSection() {
                 Faculty of Information Technology
               </p>
               <p className="text-sm leading-7 text-muted-foreground">
-                During my studies, I developed a foundational understanding of Website Development, Internet of Things (IoT), and Computer Networking. I gained practical experience through programming assignments and projects involving application development, device connectivity, and network system configuration.
+                Built a solid foundation in Web Development, Internet of Things (IoT), and Computer Networking. Gained hands-on experience through coursework and engineering projects spanning application development, embedded device connectivity, and network infrastructure configuration.
               </p>
             </div>
           </article>

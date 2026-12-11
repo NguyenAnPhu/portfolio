@@ -3,7 +3,7 @@ import { ContactLink } from "@/types";
 export const contactLinks: ContactLink[] = [
   {
     type: "phone",
-    label: "Hotline",
+    label: "Phone",
     value: "0907086510",
     href: "tel:0907086510",
   },
@@ -15,7 +15,7 @@ export const contactLinks: ContactLink[] = [
   },
   {
     type: "github",
-    label: "Github",
+    label: "GitHub",
     value: "https://github.com/NguyenAnPhu",
     href: "https://github.com/NguyenAnPhu",
   },
@@ -27,7 +27,7 @@ export const contactLinks: ContactLink[] = [
   },
   {
     type: "resume",
-    label: "Tải hồ sơ (CV)",
+    label: "Download Resume (CV)",
     value: "NguyenAnPhu_FullstackDeveloper.pdf",
     href: "/assets/NguyenAnPhu_FullstackDeveloper.pdf",
   },

@@ -4,7 +4,7 @@ export const siteConfig = {
   googleTagManagerId: "GTM-5SWCL76D",
   ogImage: "/assets/imgs/thumbnail.png",
   description:
-    "A personal portfolio of Nguyễn An Phú, FullStack Developer specializing in ReactJS, TypeScript, PHP, Zalo Mini App and Mobile App.",
+    "Personal portfolio of Nguyễn An Phú, a Full-Stack Developer specializing in React, TypeScript, PHP, Zalo Mini Apps, and React Native mobile applications.",
   links: {
     github: "https://github.com/NguyenAnPhu",
     facebook: "https://www.facebook.com/NguyenAnPhu.2910",

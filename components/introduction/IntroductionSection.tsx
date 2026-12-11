@@ -16,9 +16,9 @@ if (typeof window !== "undefined") {
 }
 
 const BIO = [
-  "As a software developer with 2 years of hands-on experience, I focus on developing and deploying Website and Zalo Mini App solutions, alongside experience in Native App development. My technical strengths lie in building user interfaces and integrating APIs using TypeScript, ReactJS, Redux Toolkit, RTK Query, complemented by backend development using PHP.",
-  "I consistently prioritize SEO-standard structures, page load performance optimization, and writing clean, maintainable code designed for easy structural upgrades and future scalability. To maximize efficiency, I actively leverage AI tools (GitHub Copilot, Gemini) for coding, debugging, and solution analysis.",
-  "Beyond technical capabilities, I am proactive in organizing tasks, bridging business requirements across departments, and managing time to meet project deadlines. My goal is to continuously refine my expertise and evolve into a well-rounded Fullstack Developer.",
+  "As a Full-Stack Developer with two years of hands-on experience, I specialize in building and deploying production web applications and Zalo Mini Apps, alongside cross-platform mobile development with React Native. My core strengths lie in crafting responsive user interfaces and integrating APIs using TypeScript, React, Redux Toolkit, and RTK Query, complemented by backend development in PHP.",
+  "I prioritize semantic, SEO-friendly markup, Core Web Vitals and page-load performance optimization, and clean, modular codebases engineered for long-term maintainability and scalability. To maximize engineering velocity, I also leverage AI coding assistants (GitHub Copilot, Gemini) for implementation, debugging, and solution analysis.",
+  "Beyond technical execution, I proactively organize workflows, translate cross-functional business requirements into technical specifications, and manage timelines to ensure reliable delivery. My objective is to continuously deepen my architectural expertise and grow into a well-rounded Full-Stack Developer.",
 ];
 
 export function IntroductionSection() {
@@ -91,7 +91,7 @@ export function IntroductionSection() {
             </h1>
 
             <p className="mt-5 font-mono text-sm text-brand-500 sm:text-base">
-              Fullstack Developer · Web · Zalo Mini App · Mobile
+              Full-Stack Developer · Web · Zalo Mini App · Mobile
             </p>
 
             <div className="mt-10 max-w-[62ch] space-y-4 border-l border-border pl-6">
@@ -109,7 +109,7 @@ export function IntroductionSection() {
                 className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0"
               >
                 <DownloadIcon sx={{ fontSize: 18 }} />
-                <span>Tải hồ sơ (CV)</span>
+                <span>Download Resume</span>
               </a>
               <a
                 href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
@@ -118,7 +118,7 @@ export function IntroductionSection() {
                 className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-500 active:translate-y-0"
               >
                 <VisibilityIcon sx={{ fontSize: 18 }} />
-                <span>Xem hồ sơ</span>
+                <span>View Resume</span>
               </a>
             </div>
           </div>

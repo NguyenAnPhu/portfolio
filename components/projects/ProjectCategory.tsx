@@ -75,7 +75,7 @@ export function ProjectCategory({ title, category, projects }: ProjectCategoryPr
     <div ref={containerRef} className="mb-16 last:mb-0">
       <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-3">
         <span className="font-mono text-[0.6875rem] tracking-[0.16em] text-signal uppercase">
-          {categoryProjects.length} dự án
+          {categoryProjects.length} {categoryProjects.length === 1 ? "project" : "projects"}
         </span>
         <h3 ref={titleRef} className="scroll-title text-lg font-semibold text-foreground">
           {title}

@@ -84,7 +84,7 @@ export function ProjectDetailDialog({ project, open, onClose }: ProjectDetailDia
             className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0"
           >
             <LaunchIcon sx={{ fontSize: 16 }} />
-            Xem dự án
+            View Project
           </a>
         </div>
 
@@ -93,7 +93,7 @@ export function ProjectDetailDialog({ project, open, onClose }: ProjectDetailDia
         </div>
 
         <div className="border-b border-border py-6">
-          <h3 className="mono-label mb-3">Tech stack</h3>
+          <h3 className="mono-label mb-3">Tech Stack</h3>
           <div className="flex flex-wrap gap-1.5">
             {technologies.map((tech) => (
               <span key={tech} className="tag">

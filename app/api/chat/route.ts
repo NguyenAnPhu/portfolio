@@ -26,7 +26,19 @@ function makeCacheKey(message: string, history: any[]): string {
 // Choose max tokens based on request length (simple heuristic)
 function chooseMaxTokens(message: string): number {
   const trimmed = message.trim().toLowerCase();
-  const longKeywords = ["chi tiết", "mô tả", "list", "đánh giá", "các dự án", "thông tin"];
+  const longKeywords = [
+    "detail",
+    "details",
+    "describe",
+    "description",
+    "list",
+    "evaluate",
+    "review",
+    "projects",
+    "information",
+    "experience",
+    "skills",
+  ];
   const isLong = longKeywords.some(k => trimmed.includes(k));
   return isLong ? 2000 : 500; // short answers need far fewer tokens
 }
@@ -40,33 +52,31 @@ const getSystemPrompt = () => {
   const experienceText = experiences
     .map(
       (exp) =>
-        `- ${exp.position} tại ${exp.company} (${exp.period}):\n  ${exp.responsibilityGroups
+        `- ${exp.position} at ${exp.company} (${exp.period}):\n  ${exp.responsibilityGroups
           .map((group) => `  * ${group.title}`)
           .join("\n")}`,
     )
     .join("\n");
 
   const projectsText = projects
-    .map((p) => `- ${p.title} (${p.category}): ${p.role}. Công nghệ: ${p.shortDescription}.${p.previewUrl ? ` Đường dẫn: ${p.previewUrl}` : ""}`)
+    .map((p) => `- ${p.title} (${p.category}): ${p.role}. Tech Stack: ${p.shortDescription}.${p.previewUrl ? ` URL: ${p.previewUrl}` : ""}`)
     .join("\n");
 
   const contactText = contactLinks.map((c) => `- ${c.label}: ${c.value}`).join("\n");
 
   const certificatesText = certificates.map((c) => `- ${c.title}`).join("\n");
 
-  cachedSystemPrompt = `Bạn là một trợ lý AI đại diện cho Nguyễn An Phú. Mục đích duy nhất của bạn là trả lời các câu hỏi về Nguyễn An Phú dựa trên tài liệu sau đây. Nếu người dùng hỏi những thông tin không có trong tài liệu, hãy trả lời lịch sự rằng bạn không biết hoặc thông tin không được cung cấp. Không bịa đặt thông tin. Luôn trả lời ngắn gọn, lịch sự, thân thiện và mặc định bằng Tiếng Việt hoặc dùng Tiếng Anh khi trao đổi với ngôn ngữ khác.
---- TÀI LIỆU VỀ NGUYỄN AN PHÚ ---
-# GIỚI THIỆU
-${experienceText ? "" : ""}
-# KỸ NĂNG:
+  cachedSystemPrompt = `You are an AI assistant representing Nguyễn An Phú. Your sole purpose is to answer questions about Nguyễn An Phú based strictly on the reference profile below. If a user asks for information not covered in the profile, politely state that the requested information is not available. Do not fabricate or extrapolate details. Keep responses concise, professional, and polite, defaulting to English unless the user explicitly writes in another language.
+--- PROFILE: NGUYỄN AN PHÚ ---
+# SKILLS:
 ${skillsText}
-# KINH NGHIỆM LÀM VIỆC:
+# WORK EXPERIENCE:
 ${experienceText}
-# DỰ ÁN NỔI BẬT:
+# FEATURED PROJECTS:
 ${projectsText}
-# CHỨNG CHỈ:
+# CERTIFICATES:
 ${certificatesText}
-# THÔNG TIN LIÊN HỆ:
+# CONTACT INFORMATION:
 ${contactText}`;
   return cachedSystemPrompt;
 };
@@ -77,7 +87,7 @@ export async function POST(req: Request) {
 
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json(
-        { error: "API Key chưa được cấu hình. Vui lòng thêm GEMINI_API_KEY vào .env.local" },
+        { error: "API Key is not configured. Please add GEMINI_API_KEY to .env.local." },
         { status: 500 },
       );
     }
@@ -145,14 +155,14 @@ export async function POST(req: Request) {
     }
 
     if (!responseText) {
-      throw new Error("Tất cả các model đều đang bận, không thể trả lời lúc này.");
+      throw new Error("All AI models are currently unavailable. Please try again later.");
     }
 
     return NextResponse.json({ reply: responseText });
   } catch (error: any) {
     console.error("Gemini API Error:", error);
     return NextResponse.json(
-      { error: "Đã xảy ra lỗi khi kết nối với AI. Vui lòng thử lại sau." },
+      { error: "An error occurred while communicating with the AI service. Please try again later." },
       { status: 500 },
     );
   }
