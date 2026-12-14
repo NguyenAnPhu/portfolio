@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useRef } from "react";
 
 import IMAGES from "@/assets/images";
+import { useMagneticHover } from "@/components/common/useMagneticHover";
 
 import { Container } from "../layout/Container";
 
@@ -25,6 +26,10 @@ export function IntroductionSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const avatarCardRef = useRef<HTMLDivElement>(null);
   const avatarImageRef = useRef<HTMLDivElement>(null);
+  const [downloadResumeRef, onDownloadResumePointerMove, onDownloadResumePointerLeave] =
+    useMagneticHover<HTMLAnchorElement>();
+  const [viewResumeRef, onViewResumePointerMove, onViewResumePointerLeave] =
+    useMagneticHover<HTMLAnchorElement>();
 
   useGSAP(
     (context, contextSafe) => {
@@ -104,21 +109,31 @@ export function IntroductionSection() {
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <a
+                ref={downloadResumeRef}
+                onPointerMove={onDownloadResumePointerMove}
+                onPointerLeave={onDownloadResumePointerLeave}
                 href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
                 download="NguyenAnPhu_FullstackDeveloper.pdf"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0"
+                className="magnetic-button magnetic-button--download group inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-700"
               >
-                <DownloadIcon sx={{ fontSize: 18 }} />
-                <span>Download Resume</span>
+                <span className="magnetic-button__content inline-flex items-center gap-2">
+                  <DownloadIcon className="magnetic-button__icon" sx={{ fontSize: 18 }} />
+                  <span>Download Resume</span>
+                </span>
               </a>
               <a
+                ref={viewResumeRef}
+                onPointerMove={onViewResumePointerMove}
+                onPointerLeave={onViewResumePointerLeave}
                 href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-500 active:translate-y-0"
+                className="magnetic-button magnetic-button--resume group inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand-400/60 hover:text-brand-500"
               >
-                <VisibilityIcon sx={{ fontSize: 18 }} />
-                <span>View Resume</span>
+                <span className="magnetic-button__content inline-flex items-center gap-2">
+                  <VisibilityIcon className="magnetic-button__icon" sx={{ fontSize: 18 }} />
+                  <span>View Resume</span>
+                </span>
               </a>
             </div>
           </div>

@@ -1,12 +1,43 @@
 "use client";
 
 import LaunchIcon from "@mui/icons-material/Launch";
-import { useState } from "react";
+import { type PointerEvent, useState } from "react";
 
 import { LazyImage } from "@/components/common/LazyImage";
 import { Project } from "@/types";
 
 import { ProjectDetailDialog } from "./ProjectDetailDialog";
+
+function updateCursorGlow(event: PointerEvent<HTMLDivElement>) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+
+  event.currentTarget.style.setProperty(
+    "--pointer-x",
+    `${event.clientX - bounds.left}px`,
+  );
+  event.currentTarget.style.setProperty(
+    "--pointer-y",
+    `${event.clientY - bounds.top}px`,
+  );
+}
+
+function moveControlTowardPointer(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch") return;
+
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
+  const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
+
+  event.currentTarget.style.setProperty("--magnetic-x", `${x * 5}px`);
+  event.currentTarget.style.setProperty("--magnetic-y", `${y * 5}px`);
+  event.currentTarget.style.setProperty("--magnetic-rotation", `${x * 3}deg`);
+}
+
+function resetControlPosition(event: PointerEvent<HTMLElement>) {
+  event.currentTarget.style.removeProperty("--magnetic-x");
+  event.currentTarget.style.removeProperty("--magnetic-y");
+  event.currentTarget.style.removeProperty("--magnetic-rotation");
+}
 
 interface ProjectCardProps {
   project: Project;
@@ -20,7 +51,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <>
-      <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-[0_12px_32px_-16px_var(--shadow-strong)]">
+      <div
+        className="project-card group relative isolate flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-[0_12px_32px_-16px_var(--shadow-strong)]"
+        onPointerMove={updateCursorGlow}
+      >
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
           <span className="mono-label truncate transition-colors duration-200 group-hover:text-brand-500">
             {project.category.replace(/-/g, " ")}
@@ -30,7 +64,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${project.title}`}
-            className="text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-brand-500"
+            className="project-card__magnetic-control relative z-20 text-muted-foreground transition-all duration-200 hover:text-brand-500"
+            onPointerMove={moveControlTowardPointer}
+            onPointerLeave={resetControlPosition}
           >
             <LaunchIcon sx={{ fontSize: 14 }} />
           </a>
@@ -61,7 +97,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <button
               type="button"
               onClick={() => setDialogOpen(true)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:text-brand-500 cursor-pointer"
+              className="project-card__magnetic-control relative z-20 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-foreground transition-all duration-200 hover:text-brand-500"
+              onPointerMove={moveControlTowardPointer}
+              onPointerLeave={resetControlPosition}
             >
               View Details
             </button>
@@ -71,6 +109,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           </div>
         </div>
+        <span
+          aria-hidden="true"
+          className="project-card__cursor-glow pointer-events-none absolute inset-0 z-10"
+        />
       </div>
 
       <ProjectDetailDialog

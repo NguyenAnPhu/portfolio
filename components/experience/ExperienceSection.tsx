@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 
+import { useMagneticHover } from "@/components/common/useMagneticHover";
 import { experiences } from "@/data/experience";
 
 import { Container } from "../layout/Container";
@@ -20,6 +21,8 @@ export function ExperienceSection() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [contentHeight, setContentHeight] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [viewMoreRef, onViewMorePointerMove, onViewMorePointerLeave] =
+    useMagneticHover<HTMLButtonElement>();
 
   useEffect(() => {
     const content = contentRef.current;
@@ -75,14 +78,19 @@ export function ExperienceSection() {
             >
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-transparent pointer-events-none rounded-b-2xl" />
               <button
+                ref={viewMoreRef}
+                onPointerMove={onViewMorePointerMove}
+                onPointerLeave={onViewMorePointerLeave}
                 type="button"
                 onClick={() => setIsExpanded(true)}
                 aria-controls="experience-content"
                 aria-expanded={isExpanded}
-                className="relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-500/40 bg-card px-5 py-2.5 text-sm font-medium text-brand-500 transition-colors duration-200 hover:border-brand-500 hover:bg-muted"
+                className="magnetic-button magnetic-button--expand group relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-500/40 bg-card px-5 py-2.5 text-sm font-medium text-brand-500 transition-colors duration-200 hover:border-brand-500 hover:bg-muted"
               >
-                View more
-                <KeyboardArrowDownIcon fontSize="small" />
+                <span className="magnetic-button__content inline-flex items-center gap-1.5">
+                  View more
+                  <KeyboardArrowDownIcon className="magnetic-button__icon" fontSize="small" />
+                </span>
               </button>
             </div>
 
