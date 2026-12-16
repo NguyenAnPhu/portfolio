@@ -99,7 +99,7 @@ export const metadata: Metadata = {
   },
   manifest: '/assets/icon/manifest.json',
   other: {
-    'msapplication-TileColor': '#ffffff',
+    'msapplication-TileColor': '#0D1412',
     'msapplication-TileImage': '/assets/icon/ms-icon-144x144.png',
     'msapplication-config': '/assets/icon/browserconfig.xml',
   },
