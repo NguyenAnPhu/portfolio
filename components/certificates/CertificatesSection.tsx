@@ -23,30 +23,36 @@ export function CertificatesSection() {
 
     const items = containerRef.current.querySelectorAll(".cert-card-item");
 
-    gsap.fromTo(
-      items,
-      { opacity: 0, y: 40, scale: 0.9 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 90%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 32, scale: 0.94 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.12,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, { scope: containerRef });
 
   return (
     <Section
       id="certificates"
+      chapter="05 · Certificates"
       title="Certificates"
-      subtitle="Courses, exams and credentials I have completed."
+      subtitle="Courses, exams, and credentials completed along the way."
       className="relative z-10 bg-transparent"
     >
       <Container>

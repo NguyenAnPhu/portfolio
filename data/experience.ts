@@ -13,6 +13,7 @@ export const experiences: Experience[] = [
           "Collaborated closely with clients and cross-functional teams (Design, Business Analysis) to gather, clarify, and translate business requirements into technical specifications.",
           "Evaluated UI/UX design feasibility prior to implementation to ensure optimal usability and technical alignment.",
           "Conducted task breakdown, effort estimation, and timeline management to ensure on-time project delivery.",
+          "Authored technical documentation and delivered user guides with client handover sessions to ensure smooth product adoption.",
         ],
       },
       {

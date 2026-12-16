@@ -24,37 +24,42 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
     () => {
       if (!cardRef.current || !dotRef.current) return;
 
-      gsap.fromTo(
-        dotRef.current,
-        { scale: 0, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.35,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: itemRef.current,
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          dotRef.current,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.35,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: itemRef.current,
+              start: "top 88%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
 
-      gsap.fromTo(
-        cardRef.current,
-        { y: 16, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: itemRef.current,
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
+        gsap.fromTo(
+          cardRef.current,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: itemRef.current,
+              start: "top 88%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
     },
     { scope: itemRef }
   );
@@ -96,7 +101,7 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
       <div className="absolute top-4 left-0 flex h-full w-8 flex-col items-center">
         <div
           ref={dotRef}
-          className="relative z-10 h-2.5 w-2.5 rounded-[2px] border border-brand-500 bg-background transition-all duration-200 group-hover:scale-125 group-hover:bg-brand-500"
+          className="relative z-10 h-3 w-3 rounded-full border-2 border-brand-500 bg-background transition-all duration-200 group-hover:scale-125 group-hover:bg-brand-500"
         />
         <div className="group-last:hidden -mt-1 h-full w-px bg-border" />
       </div>

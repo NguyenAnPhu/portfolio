@@ -9,64 +9,50 @@ interface LazyImageProps extends Omit<ImageProps, "onLoadingComplete"> {
   alt: string;
 }
 
-export function LazyImage({ alt, src, ...props }: LazyImageProps) {
-  const [isLoading, setIsLoading] = useState(true);
-  
-  // Check if this is a fill image
-  const isFill = props.fill;
+function LoadingPlaceholder() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-muted/40">
+      <Image
+        src={IMAGES.loading}
+        alt=""
+        width={40}
+        height={40}
+        className="object-contain opacity-80"
+        unoptimized
+      />
+    </div>
+  );
+}
 
-  if (isFill) {
+export function LazyImage({ alt, src, className = "", fill, ...props }: LazyImageProps) {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const imageNode = (
+    <Image
+      {...props}
+      fill={fill}
+      src={src}
+      alt={alt}
+      placeholder="empty"
+      loading="lazy"
+      onLoad={() => setIsLoading(false)}
+      className={`transition-opacity duration-300 ${isLoading ? "opacity-0" : "opacity-100"} ${className}`}
+    />
+  );
+
+  if (fill) {
     return (
       <>
-        <Image
-          {...props}
-          src={src}
-          alt={alt}
-          placeholder="empty"
-          loading="lazy"
-          onLoadingComplete={() => setIsLoading(false)}
-          className={`transition-opacity duration-300 ${isLoading ? "opacity-0" : "opacity-100"} ${props.className || ""}`}
-        />
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-muted/50 backdrop-blur-sm">
-            <Image
-              src={IMAGES.loading}
-              alt="Loading"
-              width={48}
-              height={48}
-              className="object-contain"
-              unoptimized
-            />
-          </div>
-        )}
+        {imageNode}
+        {isLoading && <LoadingPlaceholder />}
       </>
     );
   }
 
-  // For non-fill images
   return (
-    <div className="relative w-full h-full">
-      <Image
-        {...props}
-        src={src}
-        alt={alt}
-        placeholder="empty"
-        loading="lazy"
-        onLoadingComplete={() => setIsLoading(false)}
-        className={`transition-opacity duration-300 ${isLoading ? "opacity-0" : "opacity-100"} ${props.className || ""}`}
-      />
-      {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-muted/50 backdrop-blur-sm">
-          <Image
-            src={IMAGES.loading}
-            alt="Loading"
-            width={48}
-            height={48}
-            className="object-contain"
-            unoptimized
-          />
-        </div>
-      )}
+    <div className="relative h-full w-full">
+      {imageNode}
+      {isLoading && <LoadingPlaceholder />}
     </div>
   );
 }

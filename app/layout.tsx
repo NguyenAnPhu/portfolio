@@ -6,16 +6,29 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next";
 
 import ChatBot from "@/components/ChatBot";
-import { inter, jetbrainsMono } from "@/lib/fonts";
-
-import { siteConfig } from "../config/site";
+import { CustomCursor } from "@/components/layout/CustomCursor";
+import { siteConfig } from "@/config/site";
+import { jakarta, jetbrainsMono, newsreader } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.name} — Full-Stack Developer`,
     template: `%s - ${siteConfig.name}`,
   },
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: "https://ainpuh.netlify.app/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   description: siteConfig.description,
   keywords: [
     "Full-Stack Developer",
@@ -105,9 +118,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} bg-background font-sans antialiased`}
+        className={`${jakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable} bg-background font-sans antialiased`}
         suppressHydrationWarning
       >
+        <CustomCursor />
         {children}
         <ChatBot />
         {

@@ -20,26 +20,38 @@ export function EducationSection() {
   useGSAP(() => {
     if (!cardRef.current) return;
 
-    gsap.fromTo(
-      cardRef.current,
-      { opacity: 0, y: 40, scale: 0.96 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: cardRef.current,
-          start: "top 90%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        cardRef.current,
+        { opacity: 0, y: 32, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.75,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, { scope: containerRef });
 
   return (
-    <Section id="education" title="Education" className="bg-transparent relative z-10">
+    <Section
+      id="education"
+      chapter="05 · Education"
+      sectionNumber="05"
+      title="Education"
+      subtitle="Academic foundation before stepping into production product teams."
+      className="bg-transparent relative z-10"
+    >
       <Container>
         <div ref={containerRef} className="mx-auto max-w-3xl">
           <article

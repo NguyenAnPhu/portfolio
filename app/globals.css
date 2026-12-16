@@ -49,8 +49,15 @@
     --color-grey-950: var(--grey-950);
 
     /* Type */
-    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --font-serif: var(--font-newsreader), Georgia, serif;
     --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Dark Prologue / Finale Stage */
+    --color-stage: var(--stage);
+    --color-stage-foreground: var(--stage-foreground);
+    --color-stage-muted: var(--stage-muted);
+    --color-stage-border: var(--stage-border);
 
     /* Radius */
     --radius-sm: calc(var(--radius) - 4px);
@@ -148,46 +155,53 @@
     }
 }
 
-:root {
-    /* Brand Colors (Signal Blue) */
-    --brand-50: #EEF4FF;
-    --brand-100: #DCE9FF;
-    --brand-200: #BFD7FF;
-    --brand-300: #93BBFF;
-    --brand-400: #5B96FF;
-    --brand-500: #2F6FE4;
-    --brand-600: #2559C6;
-    --brand-700: #1E48A3;
-    --brand-800: #1B3C83;
-    --brand-900: #1A356E;
-    --brand-950: #111F42;
+:root,
+.dark {
+    /* Brand Colors (Deep Forest-Obsidian + Jade-Emerald) */
+    --brand: #33B39B;
+    --brand-foreground: #09110F;
+    --brand-50: #0B1B18;
+    --brand-100: #102B26;
+    --brand-200: #164038;
+    --brand-300: #7BDCC9;
+    --brand-400: #4BC5AE;
+    --brand-500: #33B39B;
+    --brand-600: #147565;
+    --brand-700: #0F5E51;
+    --brand-800: #0C4A40;
+    --brand-900: #0A3831;
+    --brand-950: #07221E;
 
-    --signal: #A96A0B;
-    --signal-soft: #F4E3C6;
+    /* Secondary Accent (Warm Amber-Brass) */
+    --signal: #DFAB54;
+    --signal-soft: #2B2316;
 
-    /* Customized shadcn/ui colors */
-    --background: #F6F7F9;
-    --foreground: #0E1319;
-    --card: #FFFFFF;
-    --card-foreground: #0E1319;
-    --primary: #0E1319;
-    --primary-foreground: #F6F7F9;
-    --muted: #EDF0F4;
-    --muted-foreground: #5A6676;
-    --border: #DCE2EA;
-    --input: #DCE2EA;
-    --radius: 0.5rem;
+    /* Primary Theme: #0D1412 Deep Forest-Obsidian */
+    --background: #0D1412;
+    --foreground: #F0EDE6;
+    --card: #131D1A;
+    --card-foreground: #F0EDE6;
+    --primary: #F0EDE6;
+    --primary-foreground: #0D1412;
+    --muted: #1A2723;
+    --muted-foreground: #9AA8A2;
+    --border: #24342E;
+    --input: #24342E;
+    --radius: 0.75rem;
 
-    /* Blueprint grid line */
-    --grid-line: #E2E7EF;
+    /* Dark Stage tokens */
+    --stage: #0D1412;
+    --stage-foreground: #F0EDE6;
+    --stage-muted: #9AA8A2;
+    --stage-border: #24342E;
 
     /* Illustrations colors */
-    --light: var(--brand);
-    --light-foreground: var(--brand-foreground);
+    --light: var(--foreground);
+    --light-foreground: var(--foreground);
 
     /* Shadows */
-    --shadow: #0B12200F;
-    --shadow-strong: #0B122014;
+    --shadow: #0000004D;
+    --shadow-strong: #00000099;
 
     --grey-50: #FAFAFA;
     --grey-100: #F5F5F5;
@@ -198,51 +212,6 @@
     --grey-800: #262626;
     --grey-900: #171717;
     --grey-950: #0A0A0A;
-}
-
-.dark {
-    /* Accent colors */
-    --brand: #6AA9FF;
-    --brand-foreground: #0A1018;
-
-    /* Brand Colors (Signal Blue - Dark Mode) */
-    --brand-50: #0C1725;
-    --brand-100: #102135;
-    --brand-200: #173252;
-    --brand-300: #1F4A7A;
-    --brand-400: #2F63E0;
-    --brand-500: #6AA9FF;
-    --brand-600: #2F63E0;
-    --brand-700: #2554C7;
-    --brand-800: #1E47A8;
-    --brand-900: #1A3B87;
-    --brand-950: #0D1F4D;
-
-    --signal: #E8B25A;
-    --signal-soft: #2A2216;
-
-    /* Customized shadcn/ui colors */
-    --background: #0A0C10;
-    --foreground: #E7ECF3;
-    --card: #101419;
-    --card-foreground: #E7ECF3;
-    --primary: #E7ECF3;
-    --primary-foreground: #0A0C10;
-    --muted: #161C24;
-    --muted-foreground: #8B97A8;
-    --border: #1F2933;
-    --input: #1F2933;
-
-    /* Blueprint grid line */
-    --grid-line: #171E27;
-
-    /* Illustrations colors */
-    --light: var(--foreground);
-    --light-foreground: var(--foreground);
-
-    /* Shadows */
-    --shadow: #00000047;
-    --shadow-strong: #00000099;
 }
 
 @layer base {
@@ -262,6 +231,13 @@
     :focus-visible {
         outline: 2px solid var(--brand-500);
         outline-offset: 2px;
+    }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none !important;
     }
 }
 
@@ -296,20 +272,11 @@
         @apply inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground;
     }
 
-    /* Fine drafting grid, faded out towards the edges */
-    .blueprint-grid {
-        background-image:
-            linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-            linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        background-size: 72px 72px;
-        mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 10%, transparent 78%);
-    }
-
-    .blueprint-glow {
+    /* Editorial warm ambient wash tailored for #0D1412 */
+    .editorial-atmosphere {
         background:
-            radial-gradient(60rem 32rem at 12% -10%, var(--brand-500) 0%, transparent 60%),
-            radial-gradient(40rem 26rem at 92% 8%, var(--signal) 0%, transparent 62%);
-        opacity: 0.07;
+            radial-gradient(56rem 34rem at 14% 18%, color-mix(in srgb, var(--brand-500) 15%, transparent) 0%, transparent 65%),
+            radial-gradient(46rem 28rem at 86% 64%, color-mix(in srgb, var(--signal) 11%, transparent) 0%, transparent 65%);
     }
 
     .project-card__cursor-glow {

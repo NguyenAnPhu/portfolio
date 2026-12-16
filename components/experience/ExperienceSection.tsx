@@ -1,12 +1,10 @@
 "use client";
 
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-import { useMagneticHover } from "@/components/common/useMagneticHover";
 import { experiences } from "@/data/experience";
 
 import { Container } from "../layout/Container";
@@ -14,100 +12,113 @@ import { Section } from "../layout/Section";
 import { ExperienceItem } from "./ExperienceItem";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
+const WORK_PILLARS = [
+  {
+    label: "Discovery & Feasibility",
+    detail: "Turning client goals, BA specs, and UI reviews into clear plans.",
+  },
+  {
+    label: "Cross-Platform Delivery",
+    detail: "Shipping cohesive Web, Zalo Mini App, and Android products.",
+  },
+  {
+    label: "Docs & Client Handover",
+    detail: "Writing technical docs, user guides, and smooth launch walkthroughs.",
+  },
+];
+
 export function ExperienceSection() {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [contentHeight, setContentHeight] = useState(0);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [viewMoreRef, onViewMorePointerMove, onViewMorePointerLeave] =
-    useMagneticHover<HTMLButtonElement>();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const spineProgressRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const content = contentRef.current;
+  useGSAP(
+    () => {
+      if (!timelineRef.current || !spineProgressRef.current) return;
 
-    if (!content) {
-      return;
-    }
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          spineProgressRef.current,
+          { scaleY: 0, transformOrigin: "top center" },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: timelineRef.current,
+              start: "top 75%",
+              end: "bottom 70%",
+              scrub: 0.3,
+            },
+          }
+        );
+      });
 
-    const updateContentHeight = () => {
-      setContentHeight(content.scrollHeight);
-      ScrollTrigger.refresh();
-    };
-    updateContentHeight();
-
-    const resizeObserver = new ResizeObserver(updateContentHeight);
-    resizeObserver.observe(content);
-
-    return () => resizeObserver.disconnect();
-  }, [isExpanded]);
+      return () => mm.revert();
+    },
+    { scope: timelineRef }
+  );
 
   return (
     <Section
       id="experience"
+      chapter="02 · Experience"
+      sectionNumber="02"
       title="Work Experience"
-      subtitle="Teams, products and the parts of the work I owned."
+      subtitle="How I collaborate with clients, designers, and teams to turn business ideas into shipped products."
     >
       <Container>
-        <div className="mx-auto max-w-4xl relative">
-          <div className="relative">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.78fr_1.52fr] lg:items-start lg:gap-14">
+          {/* Compact sticky editorial summary */}
+          <aside className="rounded-2xl border border-border/80 bg-card/65 p-6 backdrop-blur-sm lg:sticky lg:top-24">
+            <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-signal uppercase">
+              2+ Years · Full-Stack Ownership
+            </p>
+
+            <blockquote className="mt-3 font-serif text-xl leading-snug text-foreground italic sm:text-[1.375rem]">
+              “Great software rarely fails from syntax—it fails when business intent and user experience drift apart.”
+            </blockquote>
+
+            <p className="mt-3 text-xs leading-6 text-muted-foreground sm:text-sm">
+              I bridge client conversations, UI/UX feasibility, and full-stack delivery from kickoff to handover.
+            </p>
+
+            <div className="mt-5 divide-y divide-border/70 border-t border-border/80">
+              {WORK_PILLARS.map((pillar) => (
+                <div key={pillar.label} className="flex items-start gap-2.5 py-3 last:pb-0">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                  <div>
+                    <p className="text-xs font-semibold text-foreground sm:text-[0.8125rem]">
+                      {pillar.label}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </aside>
+
+          {/* Scrolling story timeline */}
+          <div ref={timelineRef} className="relative">
             <div
-              ref={contentRef}
-              id="experience-content"
-              className="overflow-hidden transition-[max-height] duration-700 ease-in-out"
-              style={{
-                maxHeight: contentHeight
-                  ? `${isExpanded ? contentHeight : contentHeight / 2}px`
-                  : undefined,
-              }}
+              aria-hidden
+              className="pointer-events-none absolute top-6 bottom-6 left-[15px] w-px bg-border/70"
             >
-              <div className="flex flex-col space-y-2">
-                {experiences.map((experience) => (
-                  <ExperienceItem key={experience.id} experience={experience} />
-                ))}
-              </div>
+              <div
+                ref={spineProgressRef}
+                className="h-full w-full origin-top bg-gradient-to-b from-brand-500 via-brand-400 to-signal"
+              />
             </div>
 
-            {/* Sleek bottom gradient collapse overlay */}
-            <div
-              className={`absolute inset-x-0 bottom-0 flex flex-col items-center justify-end pb-2 pt-28 transition-all duration-500 ${
-                isExpanded ? "pointer-events-none opacity-0" : "opacity-100"
-              }`}
-              aria-hidden={isExpanded}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-transparent pointer-events-none rounded-b-2xl" />
-              <button
-                ref={viewMoreRef}
-                onPointerMove={onViewMorePointerMove}
-                onPointerLeave={onViewMorePointerLeave}
-                type="button"
-                onClick={() => setIsExpanded(true)}
-                aria-controls="experience-content"
-                aria-expanded={isExpanded}
-                className="magnetic-button magnetic-button--expand group relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-500/40 bg-card px-5 py-2.5 text-sm font-medium text-brand-500 transition-colors duration-200 hover:border-brand-500 hover:bg-muted"
-              >
-                <span className="magnetic-button__content inline-flex items-center gap-1.5">
-                  View more
-                  <KeyboardArrowDownIcon className="magnetic-button__icon" fontSize="small" />
-                </span>
-              </button>
+            <div className="flex flex-col space-y-2">
+              {experiences.map((experience) => (
+                <ExperienceItem key={experience.id} experience={experience} />
+              ))}
             </div>
-
-            {isExpanded && (
-              <div className="flex justify-center pt-8">
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded(false)}
-                  aria-controls="experience-content"
-                  aria-expanded={isExpanded}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-brand-400/60 hover:text-brand-500"
-                >
-                  Show less
-                  <KeyboardArrowUpIcon fontSize="small" />
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </Container>
