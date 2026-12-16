@@ -2,18 +2,27 @@
 
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 
+import { useMagneticHover } from "@/components/common/useMagneticHover";
 import { experiences } from "@/data/experience";
 
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
 import { ExperienceItem } from "./ExperienceItem";
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export function ExperienceSection() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [contentHeight, setContentHeight] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [viewMoreRef, onViewMorePointerMove, onViewMorePointerLeave] =
+    useMagneticHover<HTMLButtonElement>();
 
   useEffect(() => {
     const content = contentRef.current;
@@ -22,22 +31,26 @@ export function ExperienceSection() {
       return;
     }
 
-    const updateContentHeight = () => setContentHeight(content.scrollHeight);
+    const updateContentHeight = () => {
+      setContentHeight(content.scrollHeight);
+      ScrollTrigger.refresh();
+    };
     updateContentHeight();
 
     const resizeObserver = new ResizeObserver(updateContentHeight);
     resizeObserver.observe(content);
 
     return () => resizeObserver.disconnect();
-  }, []);
+  }, [isExpanded]);
 
   return (
-    <Section id="experience" title="Work Experience">
+    <Section
+      id="experience"
+      title="Work Experience"
+      subtitle="Teams, products and the parts of the work I owned."
+    >
       <Container>
         <div className="mx-auto max-w-4xl relative">
-          {/* Main timeline line for desktop */}
-          <div className="absolute left-4 top-10 bottom-10 hidden w-0.5 bg-border sm:left-26 sm:block"></div>
-
           <div className="relative">
             <div
               ref={contentRef}
@@ -49,29 +62,35 @@ export function ExperienceSection() {
                   : undefined,
               }}
             >
-              <div className="flex flex-col">
+              <div className="flex flex-col space-y-2">
                 {experiences.map((experience) => (
                   <ExperienceItem key={experience.id} experience={experience} />
                 ))}
               </div>
             </div>
 
+            {/* Sleek bottom gradient collapse overlay */}
             <div
-              className={`absolute inset-x-0 bottom-0 flex justify-center pt-20 transition-opacity duration-500 ${
+              className={`absolute inset-x-0 bottom-0 flex flex-col items-center justify-end pb-2 pt-28 transition-all duration-500 ${
                 isExpanded ? "pointer-events-none opacity-0" : "opacity-100"
               }`}
               aria-hidden={isExpanded}
             >
-              <div className="absolute inset-0 bg-linear-to-t from-background via-background/75 to-transparent backdrop-blur-[2px] rounded-b-lg" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-transparent pointer-events-none rounded-b-2xl" />
               <button
+                ref={viewMoreRef}
+                onPointerMove={onViewMorePointerMove}
+                onPointerLeave={onViewMorePointerLeave}
                 type="button"
                 onClick={() => setIsExpanded(true)}
                 aria-controls="experience-content"
                 aria-expanded={isExpanded}
-                className="hover:cursor-pointer transition-all relative z-10 inline-flex items-center gap-1 rounded-full border border-brand-200/80 bg-background/90 px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-lg shadow-brand-900/10 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                className="magnetic-button magnetic-button--expand group relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-brand-500/40 bg-card px-5 py-2.5 text-sm font-medium text-brand-500 transition-colors duration-200 hover:border-brand-500 hover:bg-muted"
               >
-                View more
-                <KeyboardArrowDownIcon fontSize="small" />
+                <span className="magnetic-button__content inline-flex items-center gap-1.5">
+                  View more
+                  <KeyboardArrowDownIcon className="magnetic-button__icon" fontSize="small" />
+                </span>
               </button>
             </div>
 
@@ -82,7 +101,7 @@ export function ExperienceSection() {
                   onClick={() => setIsExpanded(false)}
                   aria-controls="experience-content"
                   aria-expanded={isExpanded}
-                  className="hover:cursor-pointer transition-all inline-flex items-center gap-1 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-brand-400/60 hover:text-brand-500"
                 >
                   Show less
                   <KeyboardArrowUpIcon fontSize="small" />

@@ -1,9 +1,12 @@
 import "@/app/globals.css";
 import "@/assets/sass/index.scss";
 
+import { GoogleTagManager } from "@next/third-parties/google";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next";
 
-import { inter } from "@/lib/fonts";
+import ChatBot from "@/components/ChatBot";
+import { inter, jetbrainsMono } from "@/lib/fonts";
 
 import { siteConfig } from "../config/site";
 
@@ -15,25 +18,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
   keywords: [
-    "FullStack Developer",
+    "Full-Stack Developer",
     "Frontend Developer",
-    "ReactJS",
+    "React",
     "TypeScript",
     "PHP",
     "Zalo Mini App",
     "React Native",
-    "NextJS",
+    "Next.js",
   ],
   authors: [
     {
       name: "Nguyễn An Phú",
-      url: "https://nguyenanphu.dev",
+      url: "https://github.com/NguyenAnPhu",
     },
   ],
   creator: "Nguyễn An Phú",
   openGraph: {
     type: "website",
-    locale: "vi_VN",
+    locale: "en_US",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
@@ -101,8 +104,19 @@ export default function RootLayout({
       style={{ colorScheme: "dark" }}
       suppressHydrationWarning
     >
-      <body className={`${inter.variable} bg-background font-sans antialiased`}>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} bg-background font-sans antialiased`}
+        suppressHydrationWarning
+      >
         {children}
+        <ChatBot />
+        {
+          process.env.VERCEL_SPEED_INSIGHTS_DISABLED ?
+          <></>
+          :
+          <SpeedInsights />
+        }
+        <GoogleTagManager gtmId={siteConfig.googleTagManagerId} />
       </body>
     </html>
   );

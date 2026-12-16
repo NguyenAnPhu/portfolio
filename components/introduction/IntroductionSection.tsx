@@ -1,89 +1,169 @@
 "use client";
 
-import IMAGES from "@/assets/images";
-import { Container } from "../layout/Container";
+import { useGSAP } from "@gsap/react";
+import DownloadIcon from "@mui/icons-material/Download";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import gsap from "gsap";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { useRef } from "react";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+import IMAGES from "@/assets/images";
+import { useMagneticHover } from "@/components/common/useMagneticHover";
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
+import { Container } from "../layout/Container";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP);
+}
+
+const BIO = [
+  "As a Full-Stack Developer with two years of hands-on experience, I specialize in building and deploying production web applications and Zalo Mini Apps, alongside cross-platform mobile development with React Native. My core strengths lie in crafting responsive user interfaces and integrating APIs using TypeScript, React, Redux Toolkit, and RTK Query, complemented by backend development in PHP.",
+  "I prioritize semantic, SEO-friendly markup, Core Web Vitals and page-load performance optimization, and clean, modular codebases engineered for long-term maintainability and scalability. To maximize engineering velocity, I also leverage AI coding assistants (GitHub Copilot, Gemini) for implementation, debugging, and solution analysis.",
+  "Beyond technical execution, I proactively organize workflows, translate cross-functional business requirements into technical specifications, and manage timelines to ensure reliable delivery. My objective is to continuously deepen my architectural expertise and grow into a well-rounded Full-Stack Developer.",
+];
 
 export function IntroductionSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const avatarCardRef = useRef<HTMLDivElement>(null);
+  const avatarImageRef = useRef<HTMLDivElement>(null);
+  const [downloadResumeRef, onDownloadResumePointerMove, onDownloadResumePointerLeave] =
+    useMagneticHover<HTMLAnchorElement>();
+  const [viewResumeRef, onViewResumePointerMove, onViewResumePointerLeave] =
+    useMagneticHover<HTMLAnchorElement>();
+
+  useGSAP(
+    (context, contextSafe) => {
+      gsap.to(avatarImageRef.current, {
+        y: -8,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      if (!avatarCardRef.current || !contextSafe) return;
+
+      const xTo = gsap.quickTo(avatarCardRef.current, "x", { duration: 0.4, ease: "power2.out" });
+      const yTo = gsap.quickTo(avatarCardRef.current, "y", { duration: 0.4, ease: "power2.out" });
+      const rotateXTo = gsap.quickTo(avatarCardRef.current, "rotationX", { duration: 0.4, ease: "power2.out" });
+      const rotateYTo = gsap.quickTo(avatarCardRef.current, "rotationY", { duration: 0.4, ease: "power2.out" });
+
+      const handleMouseMove = contextSafe((e: MouseEvent) => {
+        if (!avatarCardRef.current) return;
+        const rect = avatarCardRef.current.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const mouseX = e.clientX - centerX;
+        const mouseY = e.clientY - centerY;
+
+        xTo(mouseX * 0.05);
+        yTo(mouseY * 0.05);
+        rotateXTo(-mouseY * 0.04);
+        rotateYTo(mouseX * 0.04);
+      });
+
+      const handleMouseLeave = contextSafe(() => {
+        xTo(0);
+        yTo(0);
+        rotateXTo(0);
+        rotateYTo(0);
+      });
+
+      const cardEl = avatarCardRef.current;
+      cardEl.addEventListener("mousemove", handleMouseMove);
+      cardEl.addEventListener("mouseleave", handleMouseLeave);
+
+      return () => {
+        cardEl.removeEventListener("mousemove", handleMouseMove);
+        cardEl.removeEventListener("mouseleave", handleMouseLeave);
+      };
+    },
+    { scope: containerRef }
+  );
+
   return (
-    <section id="about" className="relative overflow-hidden py-20 lg:py-32">
+    <section ref={containerRef} id="about" className="relative pt-24 pb-16 lg:pt-32 lg:pb-24">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <motion.div 
-            className="flex flex-col justify-center"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            <motion.p variants={itemVariants} className="text-brand-600 mb-2 text-sm font-semibold tracking-wider uppercase">
-              About Me
-            </motion.p>
-            <motion.h1 variants={itemVariants} className="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-20">
+          <div>
+            <p className="mono-label mb-6 flex items-center gap-3">
+              <span className="inline-block size-1.5 bg-signal" />
+              / about
+            </p>
+
+            <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Nguyễn An Phú
-            </motion.h1>
-            <motion.p variants={itemVariants} className="mb-8 text-xl font-medium text-muted-foreground">
-              Developer
-            </motion.p>
-            <motion.div variants={itemVariants} className="prose prose-lg dark:prose-invert text-muted-foreground glass-panel p-6 rounded-2xl">
-              <p>
-                As a software developer with 2 years of hands-on experience, I focus on developing and deploying Website and Zalo Mini App solutions, alongside experience in Native App development. My technical strengths lie in building user interfaces and integrating APIs using TypeScript, ReactJS, Redux Toolkit, RTK Query, complemented by backend development using PHP.
-              </p>
-              <p>
-                I consistently prioritize SEO-standard structures, page load performance optimization, and writing clean, maintainable code designed for easy structural upgrades and future scalability. To maximize efficiency, I actively leverage AI tools (GitHub Copilot, Gemini) for coding, debugging, and solution analysis.
-              </p>
-              <p>
-                Beyond technical capabilities, I am proactive in organizing tasks, bridging business requirements across departments, and managing time to meet project deadlines. My goal is to continuously refine my expertise and evolve into a well-rounded Fullstack Developer.
-              </p>
-            </motion.div>
-          </motion.div>
-          <motion.div 
-            className="relative flex justify-center lg:justify-end"
-            initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            viewport={{ once: true }}
-          >
-            <motion.div 
-              className="relative h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96 overflow-hidden rounded-full border-4 border-background shadow-2xl glass-2"
-              animate={{ y: [0, -20, 0] }}
-              transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+            </h1>
+
+            <p className="mt-5 font-mono text-sm text-brand-500 sm:text-base">
+              Full-Stack Developer · Web · Zalo Mini App · Mobile
+            </p>
+
+            <div className="mt-10 max-w-[62ch] space-y-4 border-l border-border pl-6">
+              {BIO.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="text-[0.9375rem] leading-7 text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a
+                ref={downloadResumeRef}
+                onPointerMove={onDownloadResumePointerMove}
+                onPointerLeave={onDownloadResumePointerLeave}
+                href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
+                download="NguyenAnPhu_FullstackDeveloper.pdf"
+                className="magnetic-button magnetic-button--download group inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-700"
+              >
+                <span className="magnetic-button__content inline-flex items-center gap-2">
+                  <DownloadIcon className="magnetic-button__icon" sx={{ fontSize: 18 }} />
+                  <span>Download Resume</span>
+                </span>
+              </a>
+              <a
+                ref={viewResumeRef}
+                onPointerMove={onViewResumePointerMove}
+                onPointerLeave={onViewResumePointerLeave}
+                href="/assets/NguyenAnPhu_FullstackDeveloper.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="magnetic-button magnetic-button--resume group inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand-400/60 hover:text-brand-500"
+              >
+                <span className="magnetic-button__content inline-flex items-center gap-2">
+                  <VisibilityIcon className="magnetic-button__icon" sx={{ fontSize: 18 }} />
+                  <span>View Resume</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0 lg:ml-auto [perspective:1200px]">
+            <div
+              ref={avatarCardRef}
+              className="relative"
+              style={{ transformStyle: "preserve-3d" }}
             >
-              <Image
-                src={IMAGES.avatar}
-                alt="Nguyễn An Phú Avatar"
-                className="object-cover"
-                fill
-                priority
-                sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
-              />
-            </motion.div>
-            {/* Decorative background circle */}
-            <div className="absolute -z-10 h-72 w-72 sm:h-96 sm:w-96 lg:h-[28rem] lg:w-[28rem] rounded-full bg-brand-100/50 dark:bg-brand-900/20 blur-3xl animate-pulse" />
-          </motion.div>
+              <span className="absolute -top-px -left-px z-10 h-3 w-3 border-t border-l border-brand-500/70" />
+              <span className="absolute -top-px -right-px z-10 h-3 w-3 border-t border-r border-brand-500/70" />
+              <span className="absolute -bottom-px -left-px z-10 h-3 w-3 border-b border-l border-brand-500/70" />
+              <span className="absolute -right-px -bottom-px z-10 h-3 w-3 border-r border-b border-brand-500/70" />
+
+              <div
+                ref={avatarImageRef}
+                className="relative aspect-square overflow-hidden rounded-lg border border-border bg-card"
+              >
+                <Image
+                  src={IMAGES.avatar}
+                  alt="Nguyễn An Phú Avatar"
+                  className="object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 320px, 384px"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

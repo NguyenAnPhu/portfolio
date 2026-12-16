@@ -1,7 +1,4 @@
-"use client";
-
 import { SkillGroup as SkillGroupType } from "@/types";
-import { motion } from "framer-motion";
 
 import { SkillItem } from "./SkillItem";
 
@@ -11,21 +8,21 @@ interface SkillGroupProps {
 
 export function SkillGroup({ group }: SkillGroupProps) {
   return (
-    <motion.div 
-      className="rounded-2xl glass-card p-6"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
-      <h3 className="mb-6 text-center text-lg font-bold text-foreground">
-        {group.title}
-      </h3>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+    <div className="skill-row group/row grid gap-3 border-b border-border py-5 transition-colors duration-200 hover:bg-muted/20 md:grid-cols-[13rem_1fr] md:items-start md:gap-8 md:py-6">
+      <div className="flex items-baseline justify-between gap-3 md:block">
+        <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-brand-500 uppercase transition-colors duration-200 group-hover/row:text-foreground">
+          {group.title}
+        </h3>
+        <span className="font-mono text-[0.6875rem] text-muted-foreground md:mt-1.5 md:block">
+          {String(group.skills.length).padStart(2, "0")} tools
+        </span>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
         {group.skills.map((skill) => (
           <SkillItem key={skill.name} skill={skill} />
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

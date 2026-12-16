@@ -1,9 +1,10 @@
 export const siteConfig = {
-  name: "Nguyễn An Phú Portfolio",
-  url: "https://nguyenanphu.dev", // Using a placeholder since exact domain wasn't provided
-  ogImage: "https://nguyenanphu.dev/og.jpg",
+  name: "Nguyễn An Phú",
+  url: "https://ainpuh.netlify.app",
+  googleTagManagerId: "GTM-5SWCL76D",
+  ogImage: "/assets/imgs/thumbnail.png",
   description:
-    "A personal portfolio of Nguyễn An Phú, FullStack Developer specializing in ReactJS, TypeScript, PHP, Zalo Mini App and React Native.",
+    "Personal portfolio of Nguyễn An Phú, a Full-Stack Developer specializing in React, TypeScript, PHP, Zalo Mini Apps, and React Native mobile applications.",
   links: {
     github: "https://github.com/NguyenAnPhu",
     facebook: "https://www.facebook.com/NguyenAnPhu.2910",

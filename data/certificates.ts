@@ -9,12 +9,12 @@ export const certificates: Certificate[] = [
   },
   {
     id: "project-manager-it",
-    title: "Project Manager IT by Master Lee Education",
+    title: "IT Project Management — Master Lee Education",
     image: IMAGES.pm_cert,
   },
   {
     id: "toeic-510",
-    title: "TOEIC Certificate with score 510 issued by IIG VietNam",
+    title: "TOEIC Certificate (Score: 510) — IIG Vietnam",
     image: IMAGES.toeic,
   },
 ];

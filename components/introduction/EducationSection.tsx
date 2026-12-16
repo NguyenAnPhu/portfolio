@@ -1,43 +1,71 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import SchoolIcon from "@mui/icons-material/School";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
 
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+}
+
 export function EducationSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    if (!cardRef.current) return;
+
+    gsap.fromTo(
+      cardRef.current,
+      { opacity: 0, y: 40, scale: 0.96 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: cardRef.current,
+          start: "top 90%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  }, { scope: containerRef });
+
   return (
     <Section id="education" title="Education" className="bg-transparent relative z-10">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <motion.article 
-            className="relative flex flex-col gap-6 rounded-2xl glass-card p-6 cursor-default sm:flex-row sm:p-8"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+        <div ref={containerRef} className="mx-auto max-w-3xl">
+          <article
+            ref={cardRef}
+            className="scroll-fade-up relative flex cursor-default flex-col gap-6 rounded-xl border border-border bg-card p-6 transition-colors duration-200 hover:border-brand-400/50 sm:flex-row sm:p-8"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
-              <SchoolIcon />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-brand-500">
+              <SchoolIcon sx={{ fontSize: 20 }} />
             </div>
             <div className="flex-1">
-              <div className="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="text-xl font-bold text-foreground">
+              <div className="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="text-lg font-semibold text-foreground">
                   Industrial University of Ho Chi Minh City
                 </h3>
-                <span className="mt-1 text-sm font-medium text-brand-600 sm:mt-0 bg-brand-50 px-3 py-1 rounded-full whitespace-nowrap text-center">
+                <span className="font-mono text-xs whitespace-nowrap text-signal">
                   2019 – 2023
                 </span>
               </div>
-              <p className="mb-4 font-semibold text-muted-foreground uppercase text-sm tracking-wide">
-                FACULTY OF INFORMATION TECHNOLOGY
+              <p className="mb-4 font-mono text-[0.6875rem] tracking-[0.12em] text-muted-foreground uppercase">
+                Faculty of Information Technology
               </p>
-              <p className="text-muted-foreground">
-                During my studies, I developed a foundational understanding of Website Development, Internet of Things (IoT), and Computer Networking. I gained practical experience through programming assignments and projects involving application development, device connectivity, and network system configuration.
+              <p className="text-sm leading-7 text-muted-foreground">
+                Built a solid foundation in Web Development, Internet of Things (IoT), and Computer Networking. Gained hands-on experience through coursework and engineering projects spanning application development, embedded device connectivity, and network infrastructure configuration.
               </p>
             </div>
-          </motion.article>
+          </article>
         </div>
       </Container>
     </Section>

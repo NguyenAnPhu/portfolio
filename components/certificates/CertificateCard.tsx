@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Certificate } from "@/types";
-import { Dialog, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { Dialog, IconButton } from "@mui/material";
+import { useState } from "react";
 
 import { LazyImage } from "@/components/common/LazyImage";
+import { Certificate } from "@/types";
 
 interface CertificateCardProps {
   certificate: Certificate;
@@ -16,23 +16,21 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 
   return (
     <>
-      <div 
-        className="group overflow-hidden rounded-2xl glass-card cursor-pointer active:scale-95"
+      <div
+        className="group cursor-pointer overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-[0_12px_32px_-16px_var(--shadow-strong)]"
         onClick={() => setOpen(true)}
       >
-        <div className="relative aspect-4/3 w-full overflow-hidden bg-muted/30 p-4">
-          <div className="relative h-full w-full overflow-hidden rounded-xl border border-border/50 bg-background shadow-inner transition-colors duration-200 group-hover:border-border/70">
-            <LazyImage
-              src={certificate.image}
-              alt={certificate.title}
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-          </div>
+        <div className="relative aspect-4/3 w-full overflow-hidden border-b border-border bg-muted/30">
+          <LazyImage
+            src={certificate.image}
+            alt={certificate.title}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
         </div>
-        <div className="p-6">
-          <h3 className="text-center font-bold text-foreground leading-snug line-clamp-2">
+        <div className="p-5">
+          <h3 className="text-sm leading-6 font-semibold text-foreground transition-colors duration-200 group-hover:text-brand-500 line-clamp-2">
             {certificate.title}
           </h3>
         </div>
@@ -49,7 +47,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
             backgroundImage: "none",
             boxShadow: "none",
             overflow: "hidden",
-            margin: 2
+            margin: 2,
           },
         }}
       >
@@ -63,12 +61,12 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
               color: "white",
               zIndex: 10,
               backgroundColor: "rgba(0,0,0,0.5)",
-              "&:hover": { backgroundColor: "rgba(0,0,0,0.8)" }
+              "&:hover": { backgroundColor: "rgba(0,0,0,0.8)" },
             }}
           >
             <CloseIcon />
           </IconButton>
-          <div className="relative h-[80vh] w-[90vw] max-w-5xl rounded-lg bg-background p-2 sm:p-4">
+          <div className="relative h-[80vh] w-[90vw] max-w-5xl rounded-lg border border-border bg-card p-2 sm:p-4">
             <LazyImage
               src={certificate.image}
               alt={certificate.title}
@@ -82,4 +80,3 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
     </>
   );
 }
-
