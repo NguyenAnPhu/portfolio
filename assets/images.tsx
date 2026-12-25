@@ -34,6 +34,7 @@ export const IMAGES = {
   lptech: `${IMGS_DIR}/project/lptech.png`,
   fidimilk: `${IMGS_DIR}/project/fidimilk.png`,
   vscn: `${IMGS_DIR}/project/vscn.png`,
+  landgis: `${IMGS_DIR}/project/landgis.png`,
 } as const;
 
 export type ImageKey = keyof typeof IMAGES;

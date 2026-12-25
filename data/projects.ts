@@ -369,4 +369,36 @@ export const projects: Project[] = [
     previewUrl:
       "https://play.google.com/store/apps/details?id=com.lptech.battrach",
   },
+    {
+    id: "landgis-studio",
+    category: "website",
+    title: "LandGIS Studio",
+    image: IMAGES.landgis,
+    shortDescription:
+      "Next.js, React, TypeScript, Tailwind CSS, MapLibre GL JS, deck.gl, D3.js, Turf.js, Proj4js, Zustand, TanStack Query, JWT",
+    description:
+      "2D/3D WebGIS platform for land parcel and urban planning management featuring RFC 7946 GeoJSON validation, VN-2000 coordinate transformation, spatial analytics, large-dataset WebGL visualization, and role-based RESTful APIs.",
+    role: "Frontend WebGIS Developer",
+    responsibilities: [
+      "Architected a full-featured 2D/3D WebGIS workspace with Next.js (App Router), TypeScript, Tailwind CSS, Zustand, and TanStack Query.",
+      "Engineered interactive GIS workflows including layer/symbology management, two-way map-to-table synchronization, Point/LineString/Polygon drawing, and draggable vertex editing while preserving feature IDs and attributes.",
+      "Built RESTful GeoJSON APIs with OpenAPI 3.1 documentation and JWT authentication (Access & HttpOnly Refresh Tokens) enforcing role-based access control (Admin vs. Viewer).",
+      "Implemented client-side spatial analytics with Turf.js, VN-2000/WGS 84/Web Mercator coordinate conversion with Proj4js, Web Worker GeoJSON validation, and Map4D API integrations.",
+      "Wrote automated unit tests and API integration tests covering coordinate transformations, RFC 7946 validation, spatial operations, and JWT 401/403 authorization flows.",
+    ],
+    features: [
+      "Interactive 2D/3D map with Raster basemap switching (OpenStreetMap, Esri Dark Gray, Satellite), 3D building extrusion, dynamic symbology, interactive legend filtering, and shareable camera view URLs.",
+      "GeoJSON Studio supporting file import, Web Worker RFC 7946 validation (unclosed rings, polygon holes, right-hand rule), one-click auto-fix, and multi-CRS export (WGS 84, Web Mercator, VN-2000).",
+      "Spatial analysis and editing suite: draw Point/LineString/Polygon, live vertex editing, distance/area measurement, configurable Buffer impact analysis, and user-drawn polygon spatial filtering.",
+      "Large-dataset visualization rendering 25,000 POI points via deck.gl (Scatterplot, 3D Hexagon, Heatmap), native MapLibre point clustering, and viewport-synced D3.js Bar & Donut charts.",
+      "Map4D API integration for place autosuggest, reverse geocoding, and route calculation, paired with a paginated, BBox-filtered attribute table.",
+    ],
+    frontendHighlights: [
+      "Viewport-based BBox fetching with 250ms debounce and TanStack Query AbortController cancellation to prevent race conditions during rapid pan/zoom.",
+      "Off-main-thread GeoJSON parsing and RFC 7946 validation via a dedicated Web Worker, paired with a custom MapLibre GL v5 worker configuration for Next.js Turbopack.",
+      "Single-flight JWT token refresh interceptor distinguishing HTTP 401 (auto-refresh & retry) from HTTP 403 (role-restricted UI alert) with automatic session restoration on reload.",
+      "Decoupled map query (full BBox features) from paginated attribute table queries, with responsive desktop/mobile GIS toolbars and scrollIntoView two-way selection sync.",
+    ],
+    previewUrl: "https://peilandgis.vercel.app/",
+  },
 ];
